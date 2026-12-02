@@ -356,7 +356,7 @@ a request, with an id you can follow up on.
 | --- | --- |
 | `whoami` | Who you are signed in as, and your organisations |
 | `create_org` | Create an organisation and make it active |
-| `select_org` | Switch your active organisation (everywhere you are signed in) |
+| `select_org` | Switch the organisation this chat builds in (only this chat moves; new chats and tabs start there) |
 | `list_members` | Who is in your organisation |
 | `alchemist` | Start a build or add your words to one; on builds Alchemist's own model runs, one builder turn |
 | `alchemist_state` | Where a build stands: its stage, the steps allowed next, waiting cards, budget and news. Marks the news it returns as seen |
@@ -396,6 +396,7 @@ Branch on `code`. Show `message` to the user. `reference` (on Olbrain failures) 
 | `conflict` | Clashes with the current state (an `op_id` reused, a name taken) | Re-read, then change the call | no |
 | `forbidden` | The user's role doesn't allow it | An owner or admin changes it in Noesis | no |
 | `no_organisation` | No organisation selected | `create_org` or `select_org` | no |
+| `org_unavailable` | The chat's (or a build's) organisation can't be used any more | `whoami`, then `select_org` (for a build: pick another build) | no |
 | `limit_reached` | An account limit (organisations per user) | Tell the user | no |
 | `insufficient_credits` | Out of Alchemist credits | Show the message and its link, then stop | no |
 | `session_ended` | The Olbrain sign-in ended | Sign in to Alchemist again | no |

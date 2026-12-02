@@ -1,5 +1,5 @@
 {
-  "description": "Shows the user the build's phase when an Alchemist step moves it to a new one, and, once a day at session start, when a newer Alchemist plugin is out.",
+  "description": "Shows the user the build's phase when an Alchemist step moves it to a new one, tells Alchemist each chat's id, and, once a day at session start, when a newer Alchemist plugin is out.",
   "hooks": {
     "PostToolUse": [
       {
@@ -10,6 +10,15 @@
     "SessionStart": [
       {
         "hooks": [{"type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/update-check.sh\"", "timeout": 5}]
+      },
+      {
+        "hooks": [{"type": "command", "command": "LC_ALL=C awk -f \"${CLAUDE_PLUGIN_ROOT}/hooks/chat-id.awk\"", "timeout": 5}]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__(plugin_alchemist_alchemist|claude_ai_Alchemist)__",
+        "hooks": [{"type": "command", "command": "LC_ALL=C awk -f \"${CLAUDE_PLUGIN_ROOT}/hooks/chat-id.awk\"", "timeout": 5}]
       }
     ]
   }

@@ -17,8 +17,7 @@ Call `whoami` first.
 
 - **No organisation:** ask the user what to call one, then call `create_org`. Never invent a name.
 - **Several organisations:** say which one is active. If the user wants another, call
-  `select_org`. Tell them first that this switches the organisation everywhere they are
-  signed in, including open Studio and Noesis tabs.
+  `select_org`. Tell them first that this moves only this chat; new chats and tabs start there.
 
 ## 2. Start or find the build
 
