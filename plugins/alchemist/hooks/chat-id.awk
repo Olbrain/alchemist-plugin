@@ -10,6 +10,9 @@ BEGIN { RS = "\001" }
 END {
   # Pieces alternate outside a string, inside a string. An escaped quote (\") is inside the string, and the piece
   # before it ends in an odd number of backslashes.
+  # With RS not a newline, POSIX awk's split() also splits at every newline, which would throw the pieces out of
+  # step. A raw line break in JSON is only ever whitespace between tokens (inside strings it's escaped), so blank it.
+  gsub(/[\r\n]/, " ", s)
   n = split(s, P, "\"")
   d = 0; bad = 0; done = 0
   for (k = 1; ; k++) {
