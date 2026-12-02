@@ -24,6 +24,8 @@ def commands(event, matcher=None):
 
 
 def run(command, raw):
+    # Claude Code ends every hook event with a newline; awk splits on newlines whenever RS isn't one.
+    raw = raw + b"\n"
     out = subprocess.run(["bash", "-c", command], input=raw, capture_output=True, check=True,
                          env={**os.environ, "CLAUDE_PLUGIN_ROOT": str(PLUGIN), "LANG": "en_US.UTF-8"})
     return out.stdout.decode()
@@ -59,6 +61,9 @@ def main():
     assert pre({"chat_id": SID, "message": "hi"}) is None
     assert pre({"message": "hi", "chat_id": SID}) is None
     assert pre({"chat_id": SID}, indent=2) is None
+    denied(pre({}, indent=2))  # a multi-line event is read too, not taken as unparsable
+    denied(pre({"chat_id": "wrong"}, raw=json.dumps({"hook_event_name": "PreToolUse", "session_id": SID,
+                                                    "tool_input": {"chat_id": "wrong"}}).replace(",", ",\r\n").encode()))
     assert pre({}, raw=('{"hook_event_name":"PreToolUse","session_id":"%s","tool_input":{"chat_id": "%s"}}' % (SID, SID)).encode()) is None
     assert pre({}, tool="mcp__claude_ai_Alchemist__whoami", raw=(
         '{"session_id":"%s","tool_name":"x","tool_input":{"chat_id":"%s"},"hook_event_name":"PreToolUse"}' % (SID, SID)).encode()) is None
