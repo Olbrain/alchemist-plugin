@@ -148,7 +148,7 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   with a link, give the user the `answer_in` link, and when they say it is done, read the build
   with `alchemist_build` (`wait` true). On a build you drive, removing an agent, forgetting a
   customer, a rename, department or email-address change, and a fix card's publish-as-is come
-  this way. Connecting a channel, tool sign-ins and keys, a webhook signing secret and the free
+  this way. Connecting a channel, tool sign-ins and keys, a webhook signing secret and, in an enterprise organization, the free
   trial always use the link. On a build you drive, a yes to publishing, making a version live
   or trying it on a share of conversations, ending a trial, a lesson, a schedule change,
   publishing a finance team, and any change to an agent customers use today come this way too;
