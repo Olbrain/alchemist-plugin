@@ -214,7 +214,7 @@ under Organization settings → Connectors). Then click **Connect** and sign in.
 | `02`&nbsp;Plan | Your coding agent drafts the agents, steps, channels and tools; Alchemist checks it. | Approve or change it |
 | `03`&nbsp;Build | Alchemist builds the agent, connects its tools and knowledge, and reviews the setup for gaps and contradictions. | Sign in to tools or add keys when a card asks |
 | `04`&nbsp;Test | Your coding agent writes the tests; Alchemist checks them, runs them on the draft and grades them. A job gets a live run on a real input first. | Run the live test, or not yet |
-| `05`&nbsp;Publish | The tested version is published, with a 30-day free trial for a new agent. | Publish, or not yet |
+| `05`&nbsp;Publish | The tested version is published. In an enterprise organization a new agent starts a 30-day free trial; elsewhere it is pay as you go. | Publish, or not yet |
 | `06`&nbsp;Go&nbsp;live | Embed code, API and SDK steps, or the channel it answers on. | You run the commands |
 
 As it goes, Claude tells you which of the five phases the build is in (plan, build, review,
