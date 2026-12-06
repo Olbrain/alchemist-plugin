@@ -23,6 +23,8 @@ jobs:
         run: python3 scripts/test_chat_id_hook.py
       - name: Update check
         run: python3 scripts/test_update_check.py
+      - name: Directory branch
+        run: python3 scripts/test_directory_branch.py
       - name: Canvas tests
         run: |
           npm install --global @anthropic-ai/claude-code

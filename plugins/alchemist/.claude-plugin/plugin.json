@@ -9,7 +9,6 @@
   "homepage": "https://github.com/Olbrain/alchemist-plugin",
   "repository": "https://github.com/Olbrain/alchemist-plugin",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://olbrain.com/privacy.html",
   "documentationUrl": "https://docs.olbrain.com",
   "supportUrl": "https://olbrain.com/contact/",
