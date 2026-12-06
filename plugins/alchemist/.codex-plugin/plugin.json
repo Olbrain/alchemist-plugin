@@ -99,7 +99,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Each Codex chat keeps its own organisation: switching organisation moves only the chat you switch in, your other open chats stay where they are, and new chats start in the organisation you chose. The publishing steps the assistant describes now match how your organisation is set up."
+        "release_notes": "The Alchemist skill now covers plain requests for an AI agent, chatbot, assistant or AI automation for your business, so the assistant can reach for Alchemist when you ask for one without naming Olbrain or Alchemist. It leaves coding subagents and agent code you write yourself alone."
       }
     }
   }
