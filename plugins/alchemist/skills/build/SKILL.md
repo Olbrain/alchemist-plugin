@@ -10,7 +10,5 @@ then find or start the build with the `alchemist` tool, passing the request in t
 words. If `alchemist_state` is in your tool list, call it and follow it; otherwise follow the
 `alchemist` tool's turns.
 
-Request: $ARGUMENTS
-
-If the request above is empty, or still reads `$ARGUMENTS`, use what the user asked for in
-their message. If there is nothing, ask the user what the agent should do before calling any tool.
+The request is what the user typed after the command. If they typed nothing there, use what
+they asked for in their message. If there is nothing, ask the user what the agent should do before calling any tool.

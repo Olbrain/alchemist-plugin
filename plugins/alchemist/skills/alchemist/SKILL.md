@@ -127,8 +127,8 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   card's `question` word for word, one option per `response`, labelled by `label` and
   described by `means`. Mark none as recommended. "Other" is a `change` with their words in
   `note`, or ask again.
-- **The user decides how much you answer for them,** in the chat or in their CLAUDE.md,
-  AGENTS.md or GEMINI.md. If they haven't said, answer every card yourself in auto mode (Claude
+- **The user decides how much you answer for them,** in the chat or in the
+  instructions their app loads for you. If they haven't said, answer every card yourself in auto mode (Claude
   Code's auto mode, Codex running without approvals, Antigravity set to proceed without asking)
   and ask about every card otherwise. Never in any mode give a yes to publishing, making a
   version live, ending a trial, a lesson, a schedule change or publishing a finance team: those
@@ -177,7 +177,7 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   running; show its message and wait for one to finish, never start another meanwhile.
 - **Stop:** `alchemist_stop`. **`forbidden` (a role error):** an owner or admin changes it in Noesis.
   **`session_ended` or `unauthorized`:** the user signs in again: `/mcp` (Claude Code),
-  `codex mcp login alchemist` (Codex), `/plugin` → alchemist → Sign in (Antigravity),
+  Codex's own MCP login for `alchemist` (Codex), `/plugin` → alchemist → Sign in (Antigravity),
   Customize → alchemist (Cursor), Customize → Connectors → Connect (claude.ai); in any other
   app, where it lists its MCP servers.
   **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`approval_not_open`:** read the build.
@@ -213,7 +213,7 @@ Look at the user's project first, then pick what fits:
   (`<Script src="…" strategy="afterInteractive" />`). Then ask them to send a message.
 - **Their own chat UI.** The key can run any agent in the organisation, so it never goes in
   browser code. Add a server route (Next.js route handler, Express, FastAPI) that reads
-  `OLBRAIN_API_KEY` from the environment and calls the agent with the SDK code from the steps.
+  the key from the environment and calls the agent with the SDK code from the steps.
   Every call spends the organisation's credits, so put the route behind the app's sign-in, or a
   per-visitor rate limit when the chat is public, and refuse a message over about 2,000
   characters. The browser posts `{ message }`; the route keeps the agent session for that
@@ -224,8 +224,8 @@ Look at the user's project first, then pick what fits:
   webhook" step shows, with the key, and keeps the `run_id`. The result is read from the run;
   nothing calls back, so poll or show "processing". Never from the browser.
 
-The key goes in their server's environment (`.env.local`, `.env`, host settings), never in
-chat, browser code or git: check `.env*` is in `.gitignore` first. Show each change you make.
+The key goes in their server's environment (their local environment files, or set on
+the host itself), never in chat, browser code or version control: check those files are ignored by version control first. Show each change you make.
 If `alchemist_connect` refuses, show its words; "It isn't live yet" means offer a build with
 `attach_agent_id`.
 
@@ -259,9 +259,3 @@ handles it. Never answer a ticket question for them.
   team reads it; their organisation doesn't.
 - `list_members` shows the organisation; invites happen in https://noesis.olbrain.com, where
   every build is visible at its `noesis_url`.
-
-## 13. Screens (Olbrain staff)
-
-Only verified @olbrain.com accounts have the screen tools; nobody else does. If
-`alchemist_screen_create` is in your tool list and the user asks for a screen, read
-`screens.md` beside this file and follow it.

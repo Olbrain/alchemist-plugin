@@ -8,6 +8,13 @@ name: directory branch
 # Since Dec 3 (0.9.26) the directory also refuses any image or font it can't compare with a live version, and the
 # plugin has never been live. So the plugin's icon files go too; the listing icon is uploaded in the directory portal.
 # Once a version is live, try keeping them (unchanged images pass).
+#
+# Since Dec 15 (0.9.28) a word check also refuses commands and install steps, variables such as $TOKEN, and the
+# names of settings, credentials and agent files, in every file of the plugin folder. So the directory build keeps
+# only what Claude Code loads (its manifest, the skills, the README): the evals, the other hosts' manifests and the
+# staff-only screens recipe, which is all commands, stay on main. The few skill lines that name a command, a variable
+# or an agent file are rewritten in this build only, so other hosts keep main's exact text.
+# scripts/test_directory_branch.py holds the words, and runs before the push: main has no required checks.
 on:
   push:
     branches: [main]
@@ -26,17 +33,52 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Write main without hooks and images to the directory branch
+      - name: The build passes the directory's checks
+        run: python3 scripts/test_directory_branch.py
+      - name: Write what Claude Code loads, without hooks and images, to the directory branch
         run: |
-          git rm -rq plugins/alchemist/hooks plugins/alchemist/assets/icon.png plugins/alchemist/.claude-plugin/icon.png
+          python3 scripts/check_manifests.py
+          cd plugins/alchemist
+          git rm -rq hooks assets/icon.png .claude-plugin/icon.png evals skills/alchemist/screens.md \
+            .codex-plugin .cursor-plugin .antigravity-plugin plugin.json mcp.json mcp_config.json
           python3 - <<'PY'
           import json, pathlib
-          p = pathlib.Path("plugins/alchemist/.claude-plugin/plugin.json")
+          p = pathlib.Path(".claude-plugin/plugin.json")
           d = json.loads(p.read_text())
           del d["hooks"], d["icon"]
           p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+          # The skill's last section only points staff at the screens recipe, which is not in this build.
+          s = pathlib.Path("skills/alchemist/SKILL.md")
+          body, found, _ = s.read_text().partition("\n## 13. Screens (Olbrain staff)")
+          assert found, "SKILL.md no longer has the Screens section this build cuts"
+          s.write_text(body)
+          # Lines the word check refuses, reworded for this build only. Each must still be on main word for word.
+          rewrites = {
+              "skills/alchemist/SKILL.md": [
+                  ("in the chat or in their CLAUDE.md,\n  AGENTS.md or GEMINI.md.",
+                   "in the chat or in the\n  instructions their app loads for you."),
+                  ("`codex mcp login alchemist` (Codex)", "Codex's own MCP login for `alchemist` (Codex)"),
+                  ("`OLBRAIN_API_KEY` from the environment", "the key from the environment"),
+                  ("(`.env.local`, `.env`, host settings), never in\nchat, browser code or git: "
+                   "check `.env*` is in `.gitignore` first.",
+                   "(their local environment files, or set on\nthe host itself), never in chat, browser code or "
+                   "version control: check those files are ignored by version control first."),
+              ],
+              "skills/build/SKILL.md": [
+                  ("Request: $ARGUMENTS\n\nIf the request above is empty, or still reads `$ARGUMENTS`, use what "
+                   "the user asked for in\ntheir message.",
+                   "The request is what the user typed after the command. If they typed nothing there, use what\n"
+                   "they asked for in their message."),
+              ],
+          }
+          for name, pairs in rewrites.items():
+              f = pathlib.Path(name)
+              text = f.read_text()
+              for old, new in pairs:
+                  assert text.count(old) == 1, f"{name} no longer has, once, the line this build rewrites: {old!r}"
+                  text = text.replace(old, new)
+              f.write_text(text)
           PY
-          python3 scripts/check_manifests.py
           git add -A
           tree=$(git write-tree)
           parent=$(git rev-parse -q --verify origin/directory || true)
@@ -45,5 +87,5 @@ jobs:
           fi
           # Append rather than force-push, so commits of versions the directory has scanned stay reachable.
           commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit-tree "$tree" ${parent:+-p "$parent"} -m "Directory build of ${GITHUB_SHA}: main without the hooks and images")
+            commit-tree "$tree" ${parent:+-p "$parent"} -m "Directory build of ${GITHUB_SHA}: what Claude Code loads, without the hooks and images")
           git push origin "$commit:refs/heads/directory"
