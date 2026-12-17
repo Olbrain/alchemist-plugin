@@ -176,10 +176,8 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   `stream_failed` in a result's `errors`. `too_many_turns`: three of their builds are already
   running; show its message and wait for one to finish, never start another meanwhile.
 - **Stop:** `alchemist_stop`. **`forbidden` (a role error):** an owner or admin changes it in Noesis.
-  **`session_ended` or `unauthorized`:** the user signs in again: `/mcp` (Claude Code),
-  Codex's own MCP login for `alchemist` (Codex), `/plugin` → alchemist → Sign in (Antigravity),
-  Customize → alchemist (Cursor), Customize → Connectors → Connect (claude.ai); in any other
-  app, where it lists its MCP servers.
+  **`session_ended` or `unauthorized`:** the user signs in again where their app lists
+  its MCP servers (in claude.ai: Customize → Connectors → Connect).
   **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`approval_not_open`:** read the build.
 - **`service_unavailable`, or a step refused with `provider_unavailable`:** tell the user in its
   message's words; don't retry in a loop or guess a cause. The build is kept, and
@@ -193,8 +191,8 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   the browser. If the user pastes one into the chat, don't repeat it, and tell them to rotate it
   and use the card.
 - Don't call an agent live or published until a result says so.
-- Show each agent's `go_live` steps in order, commands in code blocks. A command that uses their
-  key is theirs to run in their own shell (or `!` here); never run it or read the key yourself.
+- Show each agent's `go_live` steps in order, as the steps give them. A step that runs with
+  their key is theirs to run themselves; never run it or read the key yourself.
 - Test commands, a job's "run it once now", its webhook, an email to it, a file in its folder,
   a call, a Teams message and a research report are real, billed runs: only when the user asks.
   Use addresses exactly as the steps give them.
@@ -207,10 +205,8 @@ its `steps`, and section 8 applies. A team is connected through its front-door c
 Look at the user's project first, then pick what fits:
 
 - **A chat bubble (the simplest).** Call `alchemist_connect` with the site's address in
-  `origins`. Add the "Website chat" snippet once, on every page: before `</body>` in plain HTML,
-  in the app's `index.html` for a React or Vue single-page app (the root one with Vite,
-  `public/` with Create React App), or in the root layout with `next/script` for Next.js
-  (`<Script src="…" strategy="afterInteractive" />`). Then ask them to send a message.
+  `origins`. Add the "Website chat" snippet from the steps once, where it loads
+  on every page of their site. Then ask them to send a message.
 - **Their own chat UI.** The key can run any agent in the organisation, so it never goes in
   browser code. Add a server route (Next.js route handler, Express, FastAPI) that reads
   the key from the environment and calls the agent with the SDK code from the steps.

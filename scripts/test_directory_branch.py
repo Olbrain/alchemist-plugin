@@ -25,7 +25,8 @@ DENIED = re.compile(
     r"\$[A-Za-z_{(]|\b(npm|npx|pnpm|yarn|bunx|uvx|pipx?|brew|curl|wget|bash|sudo|chmod|git clone|codex \w+|claude -p)\b"
     r"|[Ii]nstall|[Dd]ownload|(?<![-\w])--[a-z]|\.env\b|\.mcp\.json|settings\.json|\.gitignore"
     r"|\b(CLAUDE|AGENTS|GEMINI)\.md\b|SessionStart|PreToolUse|PostToolUse|UserPromptSubmit|&#?\w+;|\bwindow\."
-    r"|\]\([^)\n]*\s[^)\n]*\)|\b[A-Z][A-Z0-9]*(_[A-Z0-9]+)*_(KEY|TOKEN|SECRET|PASSWORD)\b")
+    r"|\]\([^)\n]*\s[^)\n]*\)|\b[A-Z][A-Z0-9]*(_[A-Z0-9]+)*_(KEY|TOKEN|SECRET|PASSWORD)\b"
+    r"|(?<![\w/])/(mcp|plugin)\b|\bshell\b|<[Ss]cript\b|next/script")
 # The wording this build's skills lost to that check (first two lines, as main had it), then one more of each kind.
 # Value: protects=DENIED flags each kind of text the word check refuses, incl. the wording this change took out;
 # fails_when=a DENIED edit stops matching a kind, or a credential variable's name gets no match;
@@ -34,7 +35,14 @@ DENIED = re.compile(
 REFUSED = ["Request: $ARGUMENTS", "`codex mcp login alchemist` (Codex)", "in their CLAUDE.md,", "AGENTS.md or",
            "GEMINI.md.", "reads `OLBRAIN_API_KEY` from the", "(`.env.local`, `.env`, host", "is in `.gitignore` first",
            "npx skills add", "Install the plugin", "Download it", "pass --force", "in settings.json",
-           "a .mcp.json file", "the PostToolUse hook", "Q&amp;A", "window.location", "[the guide](docs/my guide.md)"]
+           "a .mcp.json file", "the PostToolUse hook", "Q&amp;A", "window.location", "[the guide](docs/my guide.md)",
+           # Dec 17 (7d6f06d), refused as install text in the skill; the check didn't say which words.
+           "`/mcp` (Claude Code)", "`/plugin` → alchemist", "run in their own shell", "with `next/script` for",
+           "(`<Script src=\"…\" />`)",
+           # Value: protects=DENIED flags a plain HTML <script> tag, not only Next.js's <Script>;
+           # fails_when=DENIED's [Ss] is narrowed to S; why_new=the rows above only have <Script; seam=none;
+           # no_claim=that the directory refuses a lowercase tag (its word list is unpublished)
+           "paste the `<script>` tag"]
 # A committed checkout, as the workflow gets from actions/checkout.
 SETUP = "git init -q && git add -A && git -c user.name=test -c user.email=test@example.com commit -qm base\n"
 # Without GIT_DIR and friends (git sets them in hooks), which would point the temp repo's commands at the real one.
