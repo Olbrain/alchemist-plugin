@@ -12,8 +12,9 @@ name: directory branch
 # Since Dec 15 (0.9.28) a word check also refuses commands and install steps, variables such as $TOKEN, and the
 # names of settings, credentials and agent files, in every file of the plugin folder. So the directory build keeps
 # only what Claude Code loads (its manifest, the skills, the README): the evals, the other hosts' manifests and the
-# staff-only screens recipe, which is all commands, stay on main. The few skill lines that name a command, a variable
-# or an agent file are rewritten in this build only, so other hosts keep main's exact text.
+# staff-only screens recipe, which is all commands, stay on main. The few skill lines that name a command, a variable,
+# an agent file or an install step are rewritten in this build only, so other hosts keep main's exact text (Dec 17:
+# 7d6f06d was refused for install text in the skill).
 # scripts/test_directory_branch.py holds the words, and runs before the push: main has no required checks.
 on:
   push:
@@ -57,7 +58,21 @@ jobs:
               "skills/alchemist/SKILL.md": [
                   ("in the chat or in their CLAUDE.md,\n  AGENTS.md or GEMINI.md.",
                    "in the chat or in the\n  instructions their app loads for you."),
-                  ("`codex mcp login alchemist` (Codex)", "Codex's own MCP login for `alchemist` (Codex)"),
+                  ("the user signs in again: `/mcp` (Claude Code),\n  `codex mcp login alchemist` (Codex), "
+                   "`/plugin` → alchemist → Sign in (Antigravity),\n  Customize → alchemist (Cursor), "
+                   "Customize → Connectors → Connect (claude.ai); in any other\n  app, where it lists its MCP servers.",
+                   "the user signs in again where their app lists\n  its MCP servers (in claude.ai: "
+                   "Customize → Connectors → Connect)."),
+                  ("- Show each agent's `go_live` steps in order, commands in code blocks. A command that uses their\n"
+                   "  key is theirs to run in their own shell (or `!` here); never run it or read the key yourself.",
+                   "- Show each agent's `go_live` steps in order, as the steps give them. A step that runs with\n"
+                   "  their key is theirs to run themselves; never run it or read the key yourself."),
+                  ("Add the \"Website chat\" snippet once, on every page: before `</body>` in plain HTML,\n"
+                   "  in the app's `index.html` for a React or Vue single-page app (the root one with Vite,\n"
+                   "  `public/` with Create React App), or in the root layout with `next/script` for Next.js\n"
+                   "  (`<Script src=\"…\" strategy=\"afterInteractive\" />`). Then ask them to send a message.",
+                   "Add the \"Website chat\" snippet from the steps once, where it loads\n  on every page of their "
+                   "site. Then ask them to send a message."),
                   ("`OLBRAIN_API_KEY` from the environment", "the key from the environment"),
                   ("(`.env.local`, `.env`, host settings), never in\nchat, browser code or git: "
                    "check `.env*` is in `.gitignore` first.",
