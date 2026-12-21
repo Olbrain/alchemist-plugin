@@ -15,6 +15,11 @@ its tests, checks every step in order and publishes it. On builds Alchemist's ow
 
 Call `whoami` first.
 
+- **Not signed in:** when Alchemist offers only a sign-in tool, this app isn't signed in to
+  Olbrain yet, which for most people is their first time. Never say a sign-in was refused or ran
+  out: only a call that returns `session_ended` or `unauthorized` means that. Start the sign-in
+  and give the user its link. There a new user makes an Olbrain account with their email and a
+  code Olbrain emails them, then allows access; back here, they say yes when this app asks.
 - **No organisation:** ask the user what to call one, then call `create_org`. Never invent a name.
 - **Several organisations:** say which one is active. If the user wants another, call
   `select_org`. Tell them first that this moves only this chat; new chats and tabs start there.
@@ -124,7 +129,8 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   `workflow_test` or `publish_workflow` card every line of `effects`. Never shorten an
   address, link or name the user has to copy or act on.
 - Ask with your question tool (`AskUserQuestion` in Claude Code; in text without one): the
-  card's `question` word for word, one option per `response`, labelled by `label` and
+  card's `question` word for word and in full (in Claude Code it already holds the whole card,
+  since its question tool shows nothing else), one option per `response`, labelled by `label` and
   described by `means`. Mark none as recommended. "Other" is a `change` with their words in
   `note`, or ask again.
 - **The user decides how much you answer for them,** in the chat or in the
