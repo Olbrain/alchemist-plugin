@@ -202,6 +202,10 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
 - Test commands, a job's "run it once now", its webhook, an email to it, a file in its folder,
   a call, a Teams message and a research report are real, billed runs: only when the user asks.
   Use addresses exactly as the steps give them.
+- What building costs, when you mention it: a new account's free Alchemist credits pay for its
+  first builds, then the Alchemist Builder plan covers building from here, and Alchemist says
+  when a build needs it, with the link. Testing and running agents are billed to the
+  organisation. Quote no prices.
 
 ## 9. Put a live agent on a website or in an app
 
