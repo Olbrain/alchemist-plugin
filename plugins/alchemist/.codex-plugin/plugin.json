@@ -99,7 +99,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "The Alchemist skill now covers plain requests for an AI agent, chatbot, assistant or AI automation for your business, so the assistant can reach for Alchemist when you ask for one without naming Olbrain or Alchemist. It leaves coding subagents and agent code you write yourself alone."
+        "release_notes": "Approval cards are now shown in full before you answer them: the title, what will happen, every assumption, then the question. On a first sign-in the assistant says the app isn't signed in to Olbrain yet and explains the next step, instead of saying the sign-in was refused. When cost comes up, the assistant now explains correctly what pays for building an agent and what pays for running it, instead of saying both use your organisation's credits."
       }
     }
   }
