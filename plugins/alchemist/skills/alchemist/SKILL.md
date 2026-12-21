@@ -184,7 +184,7 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
 - **Stop:** `alchemist_stop`. **`forbidden` (a role error):** an owner or admin changes it in Noesis.
   **`session_ended` or `unauthorized`:** the user signs in again where their app lists
   its MCP servers (in claude.ai: Customize → Connectors → Connect).
-  **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`approval_not_open`:** read the build.
+  **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`build_paused`:** the organisation's wallet or Build limit stopped this build; show its message, and an owner or admin can top up or raise the limit in Noesis. **`approval_not_open`:** read the build.
 - **`service_unavailable`, or a step refused with `provider_unavailable`:** tell the user in its
   message's words; don't retry in a loop or guess a cause. The build is kept, and
   `alchemist_builds` finds it later.
@@ -202,10 +202,12 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
 - Test commands, a job's "run it once now", its webhook, an email to it, a file in its folder,
   a call, a Teams message and a research report are real, billed runs: only when the user asks.
   Use addresses exactly as the steps give them.
-- What building costs, when you mention it: a new account's free Alchemist credits pay for its
-  first builds, then the Alchemist Builder plan covers building from here, and Alchemist says
-  when a build needs it, with the link. Testing and running agents are billed to the
-  organisation. Quote no prices.
+- What building costs, when you mention it: a build started from this app is paid from the
+  user's own Alchemist account. A new account's free Alchemist credits pay for its first builds,
+  then the Alchemist Builder plan covers the steps you run yourself (section 4). Steps
+  Alchemist's own model runs (section 5) use credits even with the plan. Alchemist says when a
+  build needs either, with the link. The organisation can pay for a build started in Noesis, and
+  is always billed for testing and running agents. Quote no prices.
 
 ## 9. Put a live agent on a website or in an app
 
