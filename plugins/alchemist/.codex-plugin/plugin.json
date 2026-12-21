@@ -99,7 +99,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Approval cards are now shown in full before you answer them: the title, what will happen, every assumption, then the question. On a first sign-in the assistant says the app isn't signed in to Olbrain yet and explains the next step, instead of saying the sign-in was refused. When cost comes up, the assistant now explains correctly what pays for building an agent and what pays for running it, instead of saying both use your organisation's credits."
+        "release_notes": "On a first sign-in the assistant says the app isn't signed in to Olbrain yet and explains the next step, instead of saying the sign-in was refused. When cost comes up, the assistant now explains correctly what pays for building an agent and what pays for running it, instead of saying both use your organisation's credits. If your organisation's balance or build limit pauses a build, it says so and who can lift it."
       }
     }
   }
