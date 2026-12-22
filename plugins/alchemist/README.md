@@ -1,4 +1,4 @@
-# Olbrain Alchemist
+# Alchemist
 
 Build, test and publish [Olbrain](https://olbrain.com) AI agents from your coding agent.
 You describe the agent in plain words. Your coding agent plans it from your words and your
@@ -22,7 +22,7 @@ answer from their knowledge files. Every agent runs on Olbrain and stays visible
 ## Get started
 
 Sign in with your Olbrain account when asked (new to Olbrain? choose **Create account**).
-Then try:
+Then say *Get started with Alchemist*: it shows what you can build and asks what you need. Or try:
 
 - *Use Alchemist to build an agent that answers questions about our pricing and hands
   refunds to a person*

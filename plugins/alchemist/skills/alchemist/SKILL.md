@@ -1,6 +1,6 @@
 ---
 name: alchemist
-description: Build, test, publish and host an AI agent without writing its code, with Alchemist, Olbrain's agent builder (a support or sales chatbot for a website, WhatsApp, Shopify, a phone number or Teams, an automatic AI job started by a schedule, a webhook, an email or a new file, a team of agents or a research agent). Use when the user wants an AI agent, chatbot, assistant or AI automation for their business, product or customers, even when they don't name Olbrain or Alchemist. Load it before writing the agent's code by hand. Also use when the user wants to change, test or publish an Olbrain agent, asks what Alchemist can do or whether it can do something, wants suggestions for which agents their business needs and their requirements documents, checks on a build, answers an Alchemist approval card, wants to see an agent as a diagram, put a live agent on their website or call it from their app's code, raise or follow up their Olbrain support tickets, or set up their Olbrain organisation. Not for coding subagents (as in 'use an agent to search the code') or agent code the user asked to write themselves with an SDK or framework.
+description: Build, test, publish and host an AI agent without writing its code, with Alchemist, Olbrain's agent builder (a support or sales chatbot for a website, WhatsApp, Shopify, a phone number or Teams, an automatic AI job started by a schedule, a webhook, an email or a new file, a team of agents or a research agent). Use when the user wants an AI agent, chatbot, assistant or AI automation for their business, product or customers, even when they don't name Olbrain or Alchemist. Load it before writing the agent's code by hand. Also use when the user wants to get started with Alchemist, to change, test or publish an Olbrain agent, asks what Alchemist can do or whether it can do something, wants suggestions for which agents their business needs and their requirements documents, checks on a build, answers an Alchemist approval card, wants to see an agent as a diagram, put a live agent on their website or call it from their app's code, raise or follow up their Olbrain support tickets, or set up their Olbrain organisation. Not for coding subagents (as in 'use an agent to search the code') or agent code the user asked to write themselves with an SDK or framework.
 ---
 
 # Working with Alchemist
@@ -20,6 +20,10 @@ Call `whoami` first.
   out: only a call that returns `session_ended` or `unauthorized` means that. Start the sign-in
   and give the user its link. There a new user makes an Olbrain account with their email and a
   code Olbrain emails them, then allows access; back here, they say yes when this app asks.
+- **Getting started:** when the user says "Get started with Alchemist", or has just connected and
+  hasn't said what they want, call `whoami` with `get_started` true and show its `welcome`: the
+  text, then its question with its options. It starts no build. Never suggest a ready-made agent
+  or choose for them; once they choose, ask what it should do, then start the build.
 - **No organisation:** ask the user what to call one, then call `create_org`. Never invent a name.
 - **Several organisations:** say which one is active. If the user wants another, call
   `select_org`. Tell them first that this moves only this chat; new chats and tabs start there.

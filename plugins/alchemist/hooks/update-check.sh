@@ -4,9 +4,16 @@
 # its version: Claude Code keys the saved sign-in by that entry, so changing it signs users out (seen Nov 25, 0.9.22).
 # Quiet when up to date, offline, on any failure, or with ALCHEMIST_NO_UPDATE_CHECK=1. Bash 3.2 and curl only.
 [ -n "${ALCHEMIST_NO_UPDATE_CHECK:-}" ] && exit 0
+# The first session after installing, it says how to sign in and what to say first instead (once: the folder it keeps
+# its stamp in is new then).
 stamp="${XDG_CACHE_HOME:-$HOME/.cache}/alchemist-plugin/update-checked"
 [ -n "$(find "$stamp" -mmin -1440 2>/dev/null)" ] && exit 0
+new=; [ -d "$(dirname "$stamp")" ] || new=1
 mkdir -p "$(dirname "$stamp")" 2>/dev/null && touch "$stamp" 2>/dev/null || exit 0
+if [ -n "$new" ]; then
+  printf '{"systemMessage": "Alchemist is installed. If you have not signed in yet, run /mcp, choose alchemist and sign in (new to Olbrain? choose Create account). Then say: Get started with Alchemist"}\n'
+  exit 0
+fi
 
 version() { sed -n 's/.*"version" *: *"\([0-9][0-9]*\(\.[0-9][0-9]*\)*\)".*/\1/p' | head -n 1; }
 # marketplace.json's first version is its metadata's, which scripts/check_manifests.py keeps equal to the plugin's.

@@ -1,6 +1,6 @@
 {
   "name": "alchemist",
-  "version": "0.9.30",
+  "version": "0.9.31",
   "description": "Describe an AI agent and Alchemist, Olbrain's agent builder, builds it, tests it and publishes it after your yes, ready for your website, WhatsApp or app.",
   "author": {
     "name": "Olbrain",
@@ -13,7 +13,7 @@
   "skills": "./skills/",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
-    "displayName": "Olbrain Alchemist",
+    "displayName": "Alchemist",
     "shortDescription": "Build AI agents for your site",
     "longDescription": "Describe the AI agent you need in plain words, for example \"Build a support agent for my website that answers from our help docs\". Alchemist, Olbrain's agent builder, turns that into a working agent: it shows you a short brief and a plan to approve, builds the agent on Olbrain, tests it on real questions, fixes what fails and asks you before anything goes live. Then it gives you the steps to put the agent on your website, WhatsApp or app.\n\nIn one recorded session, a support agent for a small invoicing product went from the first prompt to published in 34 minutes, and its tests went from 8 of 14 passing to 19 of 19 along the way.\n\nIt builds chat agents, automatic jobs (started by a schedule, a webhook, an email or a new file in a watched folder), teams of agents behind one front door, and research agents. Agents can use website chat, WhatsApp, Shopify storefront chat, your phone number and Microsoft Teams, tools from Olbrain's connector catalog, any REST API or your own MCP server, and their own knowledge files. Not sure what to build? Ask which agents your business needs: Cortex, Olbrain's business analyst, suggests some and writes a requirements document for each.\n\nIt also shows any agent as a diagram, and in Codex it reads your project to plan the agent and can put a live agent behind a server route in your code.\n\nGetting started: the first time you use it, you sign in to Olbrain or create an account with Google or email. Agents run on Olbrain's hosted platform and stay visible in Noesis, Olbrain's console, where your team can review and change them. Building takes longer than writing a prompt by hand, because the time goes into testing and fixing the agent.",
     "developerName": "Olbrain",
@@ -24,9 +24,9 @@
     "privacyPolicyURL": "https://olbrain.com/privacy.html",
     "termsOfServiceURL": "https://olbrain.com/terms.html",
     "defaultPrompt": [
-      "Build a support agent for my website that answers from our help docs",
-      "Build a WhatsApp agent that answers customers' questions about our prices and opening hours",
-      "Which AI agents does my business need?"
+      "Get started with Alchemist",
+      "Which AI agents does my business need?",
+      "Build a WhatsApp agent that answers customers' questions about our prices and opening hours"
     ],
     "brandColor": "#111111",
     "brandColorDark": "#EEEEEE",
@@ -99,7 +99,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "On a first sign-in the assistant says the app isn't signed in to Olbrain yet and explains the next step, instead of saying the sign-in was refused. When cost comes up, the assistant now explains correctly what pays for building an agent and what pays for running it, instead of saying both use your organisation's credits. If your organisation's balance or build limit pauses a build, it says so and who can lift it."
+        "release_notes": "Say \"Get started with Alchemist\" to see a short welcome and choose what to do first; it never starts a build by itself. The app is now called Alchemist, the same name as everywhere else. The assistant asks \"Go ahead?\" in plain words before building from a plan, settles small fixes on a draft itself, and leaves going live, connecting channels and deleting to you."
       }
     }
   }

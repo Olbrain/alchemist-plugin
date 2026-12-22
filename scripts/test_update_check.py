@@ -37,6 +37,10 @@ def bump(version, at):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         newer = bump(MINE, 2)
+        # The first session after installing says how to start, once, even when a newer version is out.
+        said = run(tmp, newer)
+        assert "run /mcp" in said and said.endswith("Then say: Get started with Alchemist"), said
+        assert run(tmp, newer, fresh=False) is None
         said = run(tmp, newer)
         assert said == (f"A newer Alchemist plugin is out: {newer} (you have {MINE}). To update, run `claude plugin "
                         f"update alchemist@alchemist` in a terminal, then /reload-plugins. To get new versions "
