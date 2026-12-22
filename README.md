@@ -58,7 +58,9 @@ In Claude Code:
 /plugin install alchemist@alchemist
 ```
 
-Run `/mcp`, pick **alchemist** and sign in (new to Olbrain? choose **Create account**). Then ask:
+Run `/mcp`, pick **alchemist** and sign in (new to Olbrain? choose **Create account**). Then say
+*"Get started with Alchemist"*: it shows what you can build and asks what you need. If you already
+know, describe it:
 
 ```text
 Use Alchemist to build a chat agent for our website that answers pricing questions
@@ -143,7 +145,7 @@ with plugin panes; older builds and Codex skip it.
 
 ### Codex
 
-Install **Olbrain Alchemist** from the OpenAI plugin directory, which serves Codex and ChatGPT:
+Install **Alchemist** (by Olbrain) from the OpenAI plugin directory, which serves Codex and ChatGPT:
 [chatgpt.com/plugins/plugin_asdk_app_6ae0b1249a888191ac551144ac1819fb](https://chatgpt.com/plugins/plugin_asdk_app_6ae0b1249a888191ac551144ac1819fb).
 It brings the Alchemist skills and connects the MCP server. Sign in with your Olbrain account
 when asked. The directory can be a release behind this repository while OpenAI reviews one.
@@ -179,7 +181,7 @@ The canvas is Claude Code only.
 
 ### Cursor
 
-Install **Olbrain Alchemist** from the Cursor plugin directory:
+Install **Alchemist** (by Olbrain) from the Cursor plugin directory:
 [cursor.directory/plugins/alchemist](https://cursor.directory/plugins/alchemist). Sign in with
 your Olbrain account when Cursor asks, or from the alchemist row in **Customize**.
 A team admin can also add this repository in **Dashboard → Plugins & MCPs → Import from Repo**
@@ -427,7 +429,7 @@ The same names are used inside results that succeed as calls:
   permission before sending each answer.
 - When the platform can't do something you need, Claude shows you the feature request it would
   send the Olbrain team and sends it only on your yes.
-- Draft test runs, probes and compiles are counted per developer per day, to keep builds
+- Draft test runs, probes and compiles are counted per person per day, to keep builds
   within their budget. Pricing does not change.
 - Once an agent is live, its go-live steps call Olbrain's agent API at
   `https://webhook.olbrain.com` with your organisation's API key — to test it, upload a file
@@ -444,12 +446,12 @@ Found a bug, or asked for an agent Alchemist couldn't build?
 skills, commands and canvas are welcome; `python3 scripts/check_manifests.py` must pass.
 
 If this plugin is useful to you, [star the repo](https://github.com/Olbrain/alchemist-plugin/stargazers):
-it's how other developers find it.
+it's how other builders find it.
 
 ## Links
 
 [olbrain.com](https://olbrain.com) · [Noesis](https://noesis.olbrain.com) ·
-[Docs](https://docs.olbrain.com) · [Developers](https://olbrain.com/developers/) ·
+[Docs](https://docs.olbrain.com) · [For builders](https://olbrain.com/developers/) ·
 [Support](https://olbrain.com/contact/)
 
 ## Licence
