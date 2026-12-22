@@ -233,14 +233,14 @@ build reaches one, Claude shows the best result so far and asks whether to conti
 more passes). A stronger model usually gets a build through its tests first time.
 
 Before Alchemist publishes an agent, makes it live, merges agents or changes how one behaves,
-it stops with an **approval card**. You decide how many of these Claude answers for you:
-tell it in the chat, or put it in your `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`, for example *"Approve
-plans and tests yourself; ask me before publishing."* If you haven't said, Claude answers
-every card itself in auto mode (Codex: running without approvals; Antigravity: set to proceed
-without asking) and asks you otherwise. A yes to publishing or making a version live is always
-yours.
-It still asks for what only you can do, like sharing a Drive folder or a browser step.
-On a build Claude plans, anything that reaches your customers (publishing, making a version
+it stops and asks you. Claude tells you what it will build and asks *"Go ahead?"* on the brief
+and the plan, in every mode. Fixes and new skills on a draft it does itself and tells you what
+changed; to be asked about those too, say so in the chat or in your `CLAUDE.md`, `AGENTS.md` or
+`GEMINI.md`. Everything else comes as an **approval card** that is yours to answer: anything that
+publishes, makes a version live, runs a job test that really sends, connects a channel, account
+or folder, sets who is told of a hand-off, starts builds, retires tests, changes or removes an
+agent, or deletes.
+Anything that reaches your customers (publishing, making a version
 live, ending a trial, a lesson, a schedule change), removing an agent, forgetting a customer,
 renaming or moving an agent, and changing a job's email address always need your own yes. Claude Code shows the card in its own dialog for you to confirm (type the agent's
 name for anything that can't be undone); other apps give you a link to answer it in the
@@ -422,11 +422,11 @@ The same names are used inside results that succeed as calls:
   keeps your Olbrain sign-in encrypted so you stay signed in; remove the connection to end it.
 - Keys and passwords for tools never pass through the chat. Approval cards collect them into
   your organisation's vault.
-- Nothing goes live, merges or changes behaviour without an approval card. You answer it, or
-  Claude does where you have let it: in auto mode it answers cards unless you tell it
-  otherwise (see [How a build works](#how-a-build-works)). Publishing, making a version live
-  and what can't be undone always need your own yes. Outside auto mode, Claude Code also asks
-  your permission before sending each answer.
+- Nothing goes live or merges without an approval card. Publishing, making a version live and
+  what can't be undone need your own yes in Claude Code's dialog or your browser: Alchemist
+  refuses them from Claude alone. Claude does draft fixes and new skills itself (see
+  [How a build works](#how-a-build-works)). Outside auto mode, Claude Code also asks your
+  permission before sending each answer.
 - When the platform can't do something you need, Claude shows you the feature request it would
   send the Olbrain team and sends it only on your yes.
 - Draft test runs, probes and compiles are counted per person per day, to keep builds
