@@ -213,8 +213,8 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   a call, a Teams message and a research report are real, billed runs: only when the user asks.
   Use addresses exactly as the steps give them.
 - What building costs, when you mention it: a build started from this app is paid from the
-  user's own Alchemist account. A new account's free Alchemist credits pay for its first builds,
-  then the Alchemist Builder plan covers the steps you run yourself (section 4). Steps
+  user's own Alchemist account. The prepaid Alchemist Builder plan covers the steps you run
+  yourself (section 4). Steps
   Alchemist's own model runs (section 5) use credits even with the plan. Alchemist says when a
   build needs either, with the link. The organisation can pay for a build started in Noesis, and
   is always billed for testing and running agents. Quote no prices.
