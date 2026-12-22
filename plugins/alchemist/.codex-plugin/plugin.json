@@ -1,6 +1,6 @@
 {
   "name": "alchemist",
-  "version": "0.9.30",
+  "version": "0.9.31",
   "description": "Describe an AI agent and Alchemist, Olbrain's agent builder, builds it, tests it and publishes it after your yes, ready for your website, WhatsApp or app.",
   "author": {
     "name": "Olbrain",
@@ -99,7 +99,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "On a first sign-in the assistant says the app isn't signed in to Olbrain yet and explains the next step, instead of saying the sign-in was refused. When cost comes up, the assistant now explains correctly what pays for building an agent and what pays for running it, instead of saying both use your organisation's credits. If your organisation's balance or build limit pauses a build, it says so and who can lift it."
+        "release_notes": "Say \"Get started with Alchemist\" to see a short welcome and choose what to do first; it never starts a build by itself. The app is now called Alchemist, the same name as everywhere else. The assistant asks \"Go ahead?\" in plain words before building from a plan, settles small fixes on a draft itself, and leaves going live, connecting channels and deleting to you."
       }
     }
   }
