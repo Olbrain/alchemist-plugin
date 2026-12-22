@@ -43,6 +43,14 @@ REFUSED = ["Request: $ARGUMENTS", "`codex mcp login alchemist` (Codex)", "in the
            # fails_when=DENIED's [Ss] is narrowed to S; why_new=the rows above only have <Script; seam=none;
            # no_claim=that the directory refuses a lowercase tag (its word list is unpublished)
            "paste the `<script>` tag"]
+# Since Dec 21 (0.9.29), with the plugin live, a changed file holding a web address is refused as well (the skill's
+# addresses, below). The skills get no addresses; README.md and plugin.json keep the links the listing shows.
+WEB = re.compile(r"https?://|\bwww\.|\b[\w-]+\.(com|ai|io|dev|org|net)\b|\blocalhost\b")
+# Value: protects=WEB flags each kind of address the skill held when 0.9.29 and 0.9.30 were refused;
+# fails_when=a WEB edit stops matching one; why_new=a clean build passes the skills assert below whether WEB works or
+# not; seam=none; no_claim=that the directory refuses a bare domain (its word list is unpublished)
+WEB_REFUSED = ["http://localhost with", "`https://webhook.olbrain.com/api/agents/<agent_id>/upload`",
+               "(in claude.ai: Customize", "invites happen in https://noesis.olbrain.com,"]
 # A committed checkout, as the workflow gets from actions/checkout.
 SETUP = "git init -q && git add -A && git -c user.name=test -c user.email=test@example.com commit -qm base\n"
 # Without GIT_DIR and friends (git sets them in hooks), which would point the temp repo's commands at the real one.
@@ -64,7 +72,7 @@ def build(tmp):
 
 
 def main():
-    missed = [s for s in REFUSED if not DENIED.search(s)]
+    missed = [s for s in REFUSED if not DENIED.search(s)] + [s for s in WEB_REFUSED if not WEB.search(s)]
     assert not missed, f"DENIED no longer flags these, so a build that passes it proves nothing about them: {missed}"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -75,6 +83,9 @@ def main():
         words = {f: sorted({m.group() for m in DENIED.finditer((tmp / f).read_text())}) for f in plugin}
         words = {f: w for f, w in words.items() if w}
         assert not words, f"the directory's word check would likely refuse these; reword them: {words}"
+        web = {f: sorted({m.group() for m in WEB.finditer((tmp / f).read_text())}) for f in plugin if "/skills/" in f}
+        web = {f: w for f, w in web.items() if w}
+        assert not web, f"the directory refuses a changed skill that holds a web address; reword them: {web}"
         assert "screens" not in (tmp / "plugins/alchemist/skills/alchemist/SKILL.md").read_text().lower()
         # The cut runs from the Screens heading to the end of the file, so that section has to stay the last one.
         # Value: protects=the build's skill is main's skill minus only its last section, Screens;

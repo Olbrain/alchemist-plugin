@@ -159,13 +159,12 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   or trying it on a share of conversations, ending a trial, a lesson, a schedule change,
   publishing a finance team, and any change to an agent customers use today come this way too;
   "not now" to them is an ordinary answer.
-- A website connect card needs the site's address in `origins` (https, or http://localhost with
-  its port to try it first); take it from their project when answering for them.
+- A website connect card needs the site's address in `origins` (its secure address, or the local
+  address and port of a copy on their computer to try it first); take it from their project when answering for them.
 - A Drive folder card: the user shares the folder with the address shown, as a Viewer, in
   Google Drive themselves; once they say so, answer `approve`.
-- A job test may ask for a file id. The user uploads the file themselves with their access key
-  (multipart field `file`, POST to `https://webhook.olbrain.com/api/agents/<agent_id>/upload`)
-  and passes the `file_id` on, or skips. Never ask for the key.
+- A job test may ask for a file id. The user uploads the file themselves with their access key,
+  as the File uploads page of Olbrain's API docs shows, and passes the `file_id` on, or skips. Never ask for the key.
 
 ## 7. When something goes wrong
 
@@ -183,7 +182,7 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   running; show its message and wait for one to finish, never start another meanwhile.
 - **Stop:** `alchemist_stop`. **`forbidden` (a role error):** an owner or admin changes it in Noesis.
   **`session_ended` or `unauthorized`:** the user signs in again where their app lists
-  its MCP servers (in claude.ai: Customize → Connectors → Connect).
+  its MCP servers (in the Claude app: Customize → Connectors → Connect).
   **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`build_paused`:** the organisation's wallet or Build limit stopped this build; show its message, and an owner or admin can top up or raise the limit in Noesis. **`approval_not_open`:** read the build.
 - **`service_unavailable`, or a step refused with `provider_unavailable`:** tell the user in its
   message's words; don't retry in a loop or guess a cause. The build is kept, and
@@ -265,5 +264,5 @@ handles it. Never answer a ticket question for them.
   (all skippable) and send it with `alchemist_rate_build`. Never invent a rating, and never
   put a key or password in its comment. Olbrain's
   team reads it; their organisation doesn't.
-- `list_members` shows the organisation; invites happen in https://noesis.olbrain.com, where
+- `list_members` shows the organisation; invites happen in Noesis, Olbrain's console, where
   every build is visible at its `noesis_url`.
