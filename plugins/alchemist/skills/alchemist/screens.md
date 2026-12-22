@@ -54,5 +54,5 @@ Upload and publish:
 - After the first version, `alchemist_screen_publish` only when the user asks; it changes the
   screen for every organisation that has it, and an older version rolls back. On
   `needs_confirmation`, show `role_changes` and `installs` in full and resend with
-  `confirm: true` only on the user's own yes, in auto mode too. Then give the user the
+  `confirm: true` only after the user has seen them and said yes, in every mode. Then give the user the
   screen's `url`.
