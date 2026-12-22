@@ -1,4 +1,4 @@
-# Olbrain Alchemist
+# Alchemist
 
 Build, test and publish [Olbrain](https://olbrain.com) AI agents from your coding agent.
 You describe the agent in plain words. Your coding agent plans it from your words and your

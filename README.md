@@ -145,7 +145,7 @@ with plugin panes; older builds and Codex skip it.
 
 ### Codex
 
-Install **Olbrain Alchemist** from the OpenAI plugin directory, which serves Codex and ChatGPT:
+Install **Alchemist** (by Olbrain) from the OpenAI plugin directory, which serves Codex and ChatGPT:
 [chatgpt.com/plugins/plugin_asdk_app_6ae0b1249a888191ac551144ac1819fb](https://chatgpt.com/plugins/plugin_asdk_app_6ae0b1249a888191ac551144ac1819fb).
 It brings the Alchemist skills and connects the MCP server. Sign in with your Olbrain account
 when asked. The directory can be a release behind this repository while OpenAI reviews one.
@@ -181,7 +181,7 @@ The canvas is Claude Code only.
 
 ### Cursor
 
-Install **Olbrain Alchemist** from the Cursor plugin directory:
+Install **Alchemist** (by Olbrain) from the Cursor plugin directory:
 [cursor.directory/plugins/alchemist](https://cursor.directory/plugins/alchemist). Sign in with
 your Olbrain account when Cursor asks, or from the alchemist row in **Customize**.
 A team admin can also add this repository in **Dashboard → Plugins & MCPs → Import from Repo**
