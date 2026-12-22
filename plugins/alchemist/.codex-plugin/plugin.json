@@ -24,9 +24,9 @@
     "privacyPolicyURL": "https://olbrain.com/privacy.html",
     "termsOfServiceURL": "https://olbrain.com/terms.html",
     "defaultPrompt": [
-      "Build a support agent for my website that answers from our help docs",
-      "Build a WhatsApp agent that answers customers' questions about our prices and opening hours",
-      "Which AI agents does my business need?"
+      "Get started with Alchemist",
+      "Which AI agents does my business need?",
+      "Build a WhatsApp agent that answers customers' questions about our prices and opening hours"
     ],
     "brandColor": "#111111",
     "brandColorDark": "#EEEEEE",

@@ -58,7 +58,9 @@ In Claude Code:
 /plugin install alchemist@alchemist
 ```
 
-Run `/mcp`, pick **alchemist** and sign in (new to Olbrain? choose **Create account**). Then ask:
+Run `/mcp`, pick **alchemist** and sign in (new to Olbrain? choose **Create account**). Then say
+*"Get started with Alchemist"*: it shows what you can build and asks what you need. If you already
+know, describe it:
 
 ```text
 Use Alchemist to build a chat agent for our website that answers pricing questions

@@ -5,9 +5,9 @@
   "description": "Build, test and publish Olbrain AI agents: chat agents, automatic jobs, teams and research agents, planned in Antigravity and checked step by step by Alchemist.",
   "logo": "assets/icon.png",
   "suggestedPrompts": [
-    "Use Alchemist to build an agent that answers questions about our pricing and hands refunds to a person",
-    "What can Alchemist do?",
-    "Put my support agent on my website"
+    "Get started with Alchemist",
+    "Which AI agents does my business need?",
+    "Use Alchemist to build an agent that answers questions about our pricing and hands refunds to a person"
   ],
   "keywords": ["olbrain", "agents", "alchemist", "mcp"],
   "author": {
