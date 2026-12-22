@@ -15,6 +15,8 @@ name: directory branch
 # staff-only screens recipe, which is all commands, stay on main. The few skill lines that name a command, a variable,
 # an agent file or an install step are rewritten in this build only, so other hosts keep main's exact text (Dec 17:
 # 7d6f06d was refused for install text in the skill).
+# Since Dec 21 (0.9.29), with the plugin live, a changed skill that holds a web address is refused too ("Text changed in
+# a plugin with commands"), so this build words the skill's addresses out as well.
 # scripts/test_directory_branch.py holds the words, and runs before the push: main has no required checks.
 on:
   push:
@@ -61,7 +63,7 @@ jobs:
                   ("the user signs in again: `/mcp` (Claude Code),\n  `codex mcp login alchemist` (Codex), "
                    "`/plugin` → alchemist → Sign in (Antigravity),\n  Customize → alchemist (Cursor), "
                    "Customize → Connectors → Connect (claude.ai); in any other\n  app, where it lists its MCP servers.",
-                   "the user signs in again where their app lists\n  its MCP servers (in claude.ai: "
+                   "the user signs in again where their app lists\n  its MCP servers (in the Claude app: "
                    "Customize → Connectors → Connect)."),
                   ("- Show each agent's `go_live` steps in order, commands in code blocks. A command that uses their\n"
                    "  key is theirs to run in their own shell (or `!` here); never run it or read the key yourself.",
@@ -78,6 +80,13 @@ jobs:
                    "check `.env*` is in `.gitignore` first.",
                    "(their local environment files, or set on\nthe host itself), never in chat, browser code or "
                    "version control: check those files are ignored by version control first."),
+                  ("(https, or http://localhost with\n  its port to try it first)",
+                   "(its secure address, or the local\n  address and port of a copy on their computer to try it first)"),
+                  ("with their access key\n  (multipart field `file`, POST to "
+                   "`https://webhook.olbrain.com/api/agents/<agent_id>/upload`)\n  and passes",
+                   "with their access key,\n  as the File uploads page of Olbrain's API docs shows, and passes"),
+                  ("invites happen in https://noesis.olbrain.com, where",
+                   "invites happen in Noesis, Olbrain's console, where"),
               ],
               "skills/build/SKILL.md": [
                   ("Request: $ARGUMENTS\n\nIf the request above is empty, or still reads `$ARGUMENTS`, use what "
