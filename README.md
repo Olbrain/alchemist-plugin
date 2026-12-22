@@ -12,7 +12,7 @@
 <p align="center">
   <b>Describe an AI agent in plain words. Your coding agent builds it, tests it and puts it live.</b><br>
   Chat agents, automatic jobs and teams of agents on website chat, WhatsApp, Shopify, Microsoft Teams and your phone number,
-  built from Claude Code, Codex, Cursor, Antigravity, GitHub Copilot or claude.ai.
+  built from Claude Code, Codex, Grok Build (formerly Cursor), Antigravity, GitHub Copilot or claude.ai.
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
   <a href="#install"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-000000?style=flat-square"></a>
   <a href="#codex"><img alt="Codex" src="https://img.shields.io/badge/Codex-MCP-000000?style=flat-square"></a>
   <a href="#antigravity"><img alt="Antigravity plugin" src="https://img.shields.io/badge/Antigravity-plugin-000000?style=flat-square"></a>
-  <a href="#cursor"><img alt="Cursor plugin" src="https://img.shields.io/badge/Cursor-plugin-000000?style=flat-square"></a>
+  <a href="#cursor"><img alt="Grok Build plugin" src="https://img.shields.io/badge/Grok%20Build-plugin-000000?style=flat-square"></a>
   <a href="#github-copilot"><img alt="GitHub Copilot plugin" src="https://img.shields.io/badge/GitHub_Copilot-plugin-000000?style=flat-square"></a>
   <a href="#claudeai-and-claude-code-on-the-web"><img alt="claude.ai connector" src="https://img.shields.io/badge/claude.ai-connector-000000?style=flat-square"></a>
   <a href="https://alchemist.olbrain.com/mcp/"><img alt="MCP: streamable HTTP" src="https://img.shields.io/badge/MCP-streamable_HTTP-000000?style=flat-square"></a>
@@ -67,7 +67,7 @@ Use Alchemist to build a chat agent for our website that answers pricing questio
 from our FAQ and hands refunds to support@acme.com.
 ```
 
-Other apps: [Codex](#codex) · [Cursor](#cursor) · [Antigravity](#antigravity) ·
+Other apps: [Codex](#codex) · [Grok Build](#cursor) · [Antigravity](#antigravity) ·
 [GitHub Copilot](#github-copilot) · [claude.ai](#claudeai-and-claude-code-on-the-web)
 
 ## Why Alchemist
@@ -179,11 +179,13 @@ the rules read `mcp(alchemist_alchemist/alchemist_state)`, and the same for `alc
 Walkthrough with a real session: [Build a customer-facing AI agent from Google Antigravity](https://olbrain.com/blog/build-a-customer-facing-ai-agent-from-google-antigravity/).
 The canvas is Claude Code only.
 
-### Cursor
+<a id="cursor"></a>
 
-Install **Alchemist** (by Olbrain) from the Cursor plugin directory:
-[cursor.directory/plugins/alchemist](https://cursor.directory/plugins/alchemist). Sign in with
-your Olbrain account when Cursor asks, or from the alchemist row in **Customize**.
+### Grok Build (formerly Cursor)
+
+Install **alchemist** from the Grok Build plugin directory:
+[the Alchemist listing](https://cursor.directory/plugins/alchemist). Sign in with
+your Olbrain account when Grok Build asks, or from the alchemist row in **Customize**.
 A team admin can also add this repository in **Dashboard → Plugins & MCPs → Import from Repo**
 (`https://github.com/Olbrain/alchemist-plugin`).
 The canvas is Claude Code only.
