@@ -194,7 +194,7 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   `codex mcp login alchemist` (Codex), `/plugin` → alchemist → Sign in (Antigravity),
   Customize → alchemist (Cursor), Customize → Connectors → Connect (claude.ai); in any other
   app, where it lists its MCP servers.
-  **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`build_paused`:** the organisation's wallet or Build limit stopped this build; show its message, and an owner or admin can top up or raise the limit in Noesis. **`approval_not_open`:** read the build.
+  **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`build_paused`:** the organisation's billing stopped this build; show its message and any link. With no link, an owner or admin can top up or raise the limit in Noesis. **`approval_not_open`:** read the build.
 - **`service_unavailable`, or a step refused with `provider_unavailable`:** tell the user in its
   message's words; don't retry in a loop or guess a cause. The build is kept, and
   `alchemist_builds` finds it later.
@@ -212,16 +212,16 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
 - Test commands, a job's "run it once now", its webhook, an email to it, a file in its folder,
   a call, a Teams message and a research report are real, billed runs: only when the user asks.
   Use addresses exactly as the steps give them.
-- What building costs, when you mention it: a build started from this app is paid from the
-  user's own Alchemist account. The prepaid Alchemist Builder plan covers the steps you run
-  yourself (section 4). Steps
-  Alchemist's own model runs (section 5) use credits even with the plan. Alchemist says when a
-  build needs either, with the link. The organisation can pay for a build started in Noesis, and
-  is always billed for testing and running agents. Quote no prices.
+- What building costs, when you mention it: `whoami` says who pays. `building` means the
+  organisation pays; `credits` means the person's own account. The prepaid Alchemist Builder plan
+  covers the steps you run yourself (section 4), not those Alchemist's own model runs (section 5).
+  Alchemist says when a build needs payment, and where to pay when there is a link. The
+  organisation can pay for a build started in Noesis, and is always billed for testing and
+  running agents. Quote no prices.
 
 ## 9. Put a live agent on a website or in an app
 
-For an agent that is already live, use `alchemist_connect`, not a build: it costs no credits.
+For an agent that is already live, use `alchemist_connect`, not a build: it costs nothing.
 Without `agent_id` it lists the live chat agents and jobs; ask which. With `agent_id` it returns
 its `steps`, and section 8 applies. A team is connected through its front-door chat agent.
 Look at the user's project first, then pick what fits:
@@ -234,7 +234,7 @@ Look at the user's project first, then pick what fits:
 - **Their own chat UI.** The key can run any agent in the organisation, so it never goes in
   browser code. Add a server route (Next.js route handler, Express, FastAPI) that reads
   `OLBRAIN_API_KEY` from the environment and calls the agent with the SDK code from the steps.
-  Every call spends the organisation's credits, so put the route behind the app's sign-in, or a
+  Every call is billed to the organisation, so put the route behind the app's sign-in, or a
   per-visitor rate limit when the chat is public, and refuse a message over about 2,000
   characters. The browser posts `{ message }`; the route keeps the agent session for that
   signed-in user or visitor on the server (their session or a signed cookie, never an id the
