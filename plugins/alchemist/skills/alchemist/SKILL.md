@@ -196,7 +196,7 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
   `codex mcp login alchemist` (Codex), `/plugin` → alchemist → Sign in (Antigravity),
   Customize → alchemist (Cursor), Customize → Connectors → Connect (claude.ai); in any other
   app, where it lists its MCP servers.
-  **`insufficient_credits`:** show its message (it may say to verify your email) and link, then stop. **`build_paused`:** the organisation's billing stopped this build; show its message and any link. With no link, an owner or admin can top up or raise the limit in Noesis. **`approval_not_open`:** read the build.
+  **`insufficient_credits`:** no organisation of theirs pays for this build; show its message, then stop. **`build_paused`:** the organisation's billing stopped this build; show its message and any link. With no link, an owner or admin can top up or raise the limit in Noesis. **`approval_not_open`:** read the build.
 - **`service_unavailable`, or a step refused with `provider_unavailable`:** tell the user in its
   message's words; don't retry in a loop or guess a cause. The build is kept, and
   `alchemist_builds` finds it later.
@@ -214,12 +214,11 @@ When a result has a `card`, or `open_cards` lists one, the build is waiting on t
 - Test commands, a job's "run it once now", its webhook, an email to it, a file in its folder,
   a call, a Teams message and a research report are real, billed runs: only when the user asks.
   Use addresses exactly as the steps give them.
-- What building costs, when you mention it: `whoami` says who pays. `building` means the
-  organisation pays; `credits` means the person's own account. The prepaid Alchemist Builder plan
-  covers the steps you run yourself (section 4), not those Alchemist's own model runs (section 5).
-  Alchemist says when a build needs payment, and where to pay when there is a link. The
-  organisation can pay for a build started in Noesis, and is always billed for testing and
-  running agents. Quote no prices.
+- What building costs, when you mention it: the organisation pays, and `whoami` says how, under
+  `building`. A month paid for building from Claude, Codex and similar covers the steps you run
+  yourself (section 4), not those Alchemist's own model runs (section 5). Alchemist says when a
+  build needs payment, and where to pay when there is a link. The organisation is always billed
+  for testing and running agents. Quote no prices.
 
 ## 9. Put a live agent on a website or in an app
 

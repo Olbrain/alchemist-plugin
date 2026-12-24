@@ -1,6 +1,6 @@
 {
   "name": "alchemist",
-  "version": "0.9.33",
+  "version": "0.9.34",
   "description": "Describe an AI agent and Alchemist, Olbrain's agent builder, builds it, tests it and publishes it after your yes, ready for your website, WhatsApp or app.",
   "author": {
     "name": "Olbrain",
@@ -45,10 +45,10 @@
               "expected_behavior": "Lists the agent types, triggers and channels Alchemist supports, and says yes: inbound calls are supported on the business's own Exotel number."
             },
             {
-              "description": "Shows the signed-in account, its organisation and credits.",
-              "prompt": "Which Olbrain organisation am I in, and how many credits do I have left?",
+              "description": "Shows the signed-in account, its organisation and how building is paid for.",
+              "prompt": "Which Olbrain organisation am I in, and who pays for what I build?",
               "tools_triggered": "whoami",
-              "expected_behavior": "Names the signed-in account, its active organisation and its credit balance."
+              "expected_behavior": "Names the signed-in account, its active organisation and how that organisation pays for building."
             },
             {
               "description": "Starts a build and waits for the user on Alchemist's approval cards.",
