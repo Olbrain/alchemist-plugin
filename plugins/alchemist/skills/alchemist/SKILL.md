@@ -26,7 +26,7 @@ Call `whoami` first.
   or choose for them; once they choose, ask what it should do, then start the build.
 - **No organisation:** `whoami` sets up the user's Personal organisation by itself, so never ask for
   its name or any details. If it still shows none, do what its `next` says. Call `create_org` only
-  when the user asks for another organisation, and ask what to call it.
+  when `next` says to, or when the user asks for another organisation (then ask what to call it).
 - **Several organisations:** say which one is active. If the user wants another, call
   `select_org`. Tell them first that this moves only this chat; new chats and tabs start there.
 
