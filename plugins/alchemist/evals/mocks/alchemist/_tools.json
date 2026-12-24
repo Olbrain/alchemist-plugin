@@ -340,7 +340,7 @@
   {
    "name": "alchemist_capabilities",
    "title": "What Alchemist can do",
-   "description": "The full, current list of what Alchemist can build and do: agent types (chat agents, automatic jobs, teams, research agents), what starts a job, the channels it connects, the connector catalog and custom tools, knowledge, testing and review, publishing, support tickets, and what it can't do yet. No build, no credits.",
+   "description": "The full, current list of what Alchemist can build and do: agent types (chat agents, automatic jobs, teams, research agents), what starts a job, the channels it connects, the connector catalog and custom tools, knowledge, testing and review, publishing, support tickets, and what it can't do yet. No build, and it costs nothing.",
    "inputSchema": {
     "type": "object",
     "properties": {},
