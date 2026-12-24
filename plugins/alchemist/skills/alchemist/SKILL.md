@@ -24,7 +24,9 @@ Call `whoami` first.
   hasn't said what they want, call `whoami` with `get_started` true and show its `welcome`: the
   text, then its question with its options. It starts no build. Never suggest a ready-made agent
   or choose for them; once they choose, ask what it should do, then start the build.
-- **No organisation:** ask the user what to call one, then call `create_org`. Never invent a name.
+- **No organisation:** `whoami` sets up the user's Personal organisation by itself, so never ask for
+  its name or any details. If it still shows none, do what its `next` says. Call `create_org` only
+  when `next` says to, or when the user asks for another organisation (then ask what to call it).
 - **Several organisations:** say which one is active. If the user wants another, call
   `select_org`. Tell them first that this moves only this chat; new chats and tabs start there.
 
