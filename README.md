@@ -319,7 +319,8 @@ Also on [docs.olbrain.com](https://docs.olbrain.com/alchemist#best-practices).
   server, never in browser code.
 - **Read errors by their code**, not their words ([Error codes](#error-codes)).
   `service_unavailable` is an outage on Olbrain's side: the build is kept, so wait, then say
-  *"continue"*. `insufficient_credits`: top up, then continue.
+  *"continue"*. `build_paused`: your organisation has to pay first; the
+  message says where.
 - **Review it once it's live.** *"Review how my support agent did this week"*: Alchemist reads
   real conversations, groups what went wrong, turns failures into tests and proves a fix on
   them before you publish it.
@@ -402,7 +403,7 @@ Branch on `code`. Show `message` to the user. `reference` (on Olbrain failures) 
 | `no_organisation` | No organisation selected | `whoami`, then `select_org` if it shows any | no |
 | `org_unavailable` | The chat's (or a build's) organisation can't be used any more | `whoami`, then `select_org` (for a build: pick another build) | no |
 | `limit_reached` | An account limit (organisations per user) | Tell the user | no |
-| `insufficient_credits` | Out of Alchemist credits | Show the message and its link, then stop | no |
+| `insufficient_credits` | No organisation of the user's pays for this build | Show the message, then stop | no |
 | `session_ended` | The Olbrain sign-in ended | Sign in to Alchemist again | no |
 | `unauthorized` | No signed-in user on the call | Sign in | no |
 | `unknown_tool` | No tool by that name | Use a listed tool | no |
