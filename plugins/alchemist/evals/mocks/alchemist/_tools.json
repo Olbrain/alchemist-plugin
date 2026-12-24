@@ -3,7 +3,7 @@
   {
    "name": "whoami",
    "title": "Who am I",
-   "description": "Show who you are signed in as, which Olbrain organisation your agents will be created in, and your Alchemist credits and plan, with the link to subscribe or buy credits.",
+   "description": "Show who you are signed in as, which Olbrain organisation your agents will be created in, and how your organisation pays for building, with the link to pay.",
    "inputSchema": {
     "type": "object",
     "properties": {}
@@ -309,7 +309,7 @@
   {
    "name": "alchemist_connect",
    "title": "Connect a live agent",
-   "description": "Put a live Olbrain agent on the user's website, or call it from their code: no build, no credits. Without `agent_id`, lists the organisation's live chat agents and jobs. With `agent_id`, returns its go-live `steps` (API key, curl, SDK code, a job's webhook call, and a chat agent's website chat snippet once it is on). `origins`, the site addresses the user gave (https://shop.example, or http://localhost:3000 to try it first), switches a chat agent's website chat on for them; sites are only ever added.",
+   "description": "Put a live Olbrain agent on the user's website, or call it from their code: no build, and it costs nothing. Without `agent_id`, lists the organisation's live chat agents and jobs. With `agent_id`, returns its go-live `steps` (API key, curl, SDK code, a job's webhook call, and a chat agent's website chat snippet once it is on). `origins`, the site addresses the user gave (https://shop.example, or http://localhost:3000 to try it first), switches a chat agent's website chat on for them; sites are only ever added.",
    "inputSchema": {
     "type": "object",
     "properties": {
