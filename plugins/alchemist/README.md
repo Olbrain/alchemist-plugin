@@ -35,6 +35,12 @@ your builds and any cards waiting on you.
 Read the [best practices](https://docs.olbrain.com/alchemist#best-practices) before your
 first build, and the [error codes](https://docs.olbrain.com/alchemist#errors) if a call fails.
 
+## Who writes the answers
+
+Alchemist is an AI service that Olbrain runs. Your request goes to it, and Claude models, made and
+run by Anthropic, write its replies, its reviews and its test grades. On builds your coding agent
+doesn't plan, those models design the agent too.
+
 ## Privacy
 
 Tool calls go to `https://alchemist.olbrain.com`, which acts as you in Olbrain. Keys and
